@@ -1,0 +1,1 @@
+{"name":"daily check-in (example)","steps":[{"action":"goto","text":"{site}"},{"action":"click","x":450,"y":200},{"action":"type","text":"{username}"},{"action":"key","key":"Enter"},{"action":"otp","sender":"example.com"},{"action":"review"},{"action":"expect","text":"Check-in complete"}]}

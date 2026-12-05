@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoBrain AI — Show it once, it repeats it</title>
+<style>
+  :root{--bg:#0e1420;--card:#16202f;--line:#263449;--txt:#e8eef6;--mut:#9fb0c3;--acc:#5b63e8;--ok:#2fbf71}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:28px 18px 8px;max-width:880px;margin:auto}
+  h1{font-size:30px;margin:0 0 6px}h1 span{color:var(--acc)}
+  p.lead{color:var(--mut);margin:0 0 18px;line-height:1.5}
+  main{max-width:880px;margin:auto;padding:0 18px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .card h2{margin:0 0 8px;font-size:18px}
+  .card p,.card li{color:var(--mut);line-height:1.55}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  input{flex:1;min-width:200px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111c;color:var(--txt)}
+  button{padding:12px 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+  button.ghost{background:#0b111c;border:1px solid var(--line);color:var(--txt)}
+  code{background:#0b111c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#cfe0ff}
+  pre{background:#0b111c;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;color:#cfe0ff;font-size:13px;line-height:1.5}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#0b111c;border:1px solid var(--line);color:var(--mut);font-size:12px;margin-right:6px}
+  #out{word-break:break-all;color:var(--ok);font-weight:600}
+  a{color:#8ea2ff}
+  footer{color:var(--mut);text-align:center;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AutoBrain <span>AI</span></h1>
+  <p class="lead">Show a task <b>once</b> — AutoBrain repeats it on its own, again and again.
+  A real browser panel inside the app, a Gmail OTP collector, and a brain that
+  replays demonstrated tasks with new values, verifying every step.</p>
+  <div>
+    <span class="pill">Website panel</span><span class="pill">OTP collector</span>
+    <span class="pill">AI Brain — record once, repeat many</span><span class="pill">Username varies per run</span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>▶ Run it (one click, in your browser)</h2>
+    <p>GitHub Pages can only show this page — the real AutoBrain runs a Python
+    server + Chromium, which needs a host. The free one-click host is
+    <b>GitHub Codespaces</b>: it opens this repo in a cloud computer where
+    everything below already works.</p>
+    <div class="row">
+      <a href="https://github.com/codespaces/new?repo=Mr04Nazmul/autobrain-web" target="_blank" rel="noopener"><button>Open in Codespaces — run AutoBrain</button></a>
+      <a href="https://github.com/Mr04Nazmul/autobrain-web" target="_blank" rel="noopener"><button class="ghost">View the code</button></a>
+    </div>
+    <pre>Inside the Codespace terminal:
+pip install -r requirements.txt
+python -m playwright install chromium
+python browser_panel.py        # then open the forwarded port 8001</pre>
+  </section>
+
+  <section class="card">
+    <h2>🔎 Try the address bar logic (live demo)</h2>
+    <p>Type a website name and it opens the site; type words and it searches —
+    the same <code>browser_core.resolve_target</code> the panel uses.</p>
+    <div class="row">
+      <input id="addr" placeholder="facebook.com  —  or:  best airdrop 2026">
+      <button id="go">Resolve</button>
+    </div>
+    <p id="out"></p>
+  </section>
+
+  <section class="card">
+    <h2>🧠 How the repeat brain works</h2>
+    <ul>
+      <li>Demonstrate a task once in the panel; save it as a <b>skill</b> with <code>{variables}</code> for the parts that change.</li>
+      <li>Give new values — the brain replays the whole task by itself, once per value set.</li>
+      <li><code>expect</code> steps verify the real result on the page; a missing result stops the run with a report — never a guess.</li>
+      <li>An <code>otp</code> step fetches a fresh code from your own Gmail; a <code>review</code> step pauses for your approval.</li>
+      <li>Usernames vary per run (<code>nazmulairdrop, nazmulairdrop1, …</code>); your real date of birth is filled unchanged — never invented.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🔐 One-time Gmail login</h2>
+    <p>Sign in once inside the panel with your own Gmail — the browser profile
+    is saved, so the login survives restarts. The OTP collector reads codes
+    from your own inbox only, using a Google App Password kept in a local
+    <code>.env</code> file — never in this repo, never in chat.</p>
+  </section>
+</main>
+<footer>AutoBrain AI · Built for Nazmul · Code: <a href="https://github.com/Mr04Nazmul/autobrain-web">github.com/Mr04Nazmul/autobrain-web</a></footer>
+<script>
+  function resolveTarget(t){
+    t=(t||"").trim();
+    if(!t) return "about:blank";
+    if(/^https?:\/\//i.test(t)) return t;
+    if(!/\s/.test(t) && /^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#]\S*)?$/.test(t)) return "https://"+t;
+    return "https://www.google.com/search?q="+encodeURIComponent(t);
+  }
+  document.getElementById("go").onclick=()=>{
+    const v=document.getElementById("addr").value;
+    document.getElementById("out").textContent="→ "+resolveTarget(v);
+  };
+  document.getElementById("addr").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("go").click();});
+</script>
+</body>
+</html>

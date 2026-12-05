@@ -1,0 +1,1 @@
+{"forwardPorts":[8001,8000],"image":"mcr.microsoft.com/devcontainers/python:3.11","name":"AutoBrain AI","portsAttributes":{"8000":{"label":"AutoBrain Demo Recorder"},"8001":{"label":"AutoBrain Website Panel"}},"postCreateCommand":"pip install -r requirements.txt && python -m playwright install --with-deps chromium"}
